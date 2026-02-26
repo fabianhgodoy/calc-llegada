@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Entregas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --surface2: #222638;
+            --accent: #00e87a;
+            --accent2: #ff4d4d;
+            --text: #f0f2ff;
+            --muted: #6b7094;
+            --border: #2e3350;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: radial-gradient(ellipse at 20% 50%, rgba(0, 232, 122, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(100, 100, 255, 0.06) 0%, transparent 60%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        header {
+            margin-bottom: 36px;
+        }
+
+        .label-tag {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(42px, 8vw, 62px);
+            line-height: 1;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .field-group {
+            display: grid;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 232, 122, 0.12);
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7094' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .toggle-row:hover {
+            border-color: var(--accent);
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .toggle-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .toggle {
+            width: 42px;
+            height: 24px;
+            background: var(--border);
+            border-radius: 12px;
+            position: relative;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .toggle.on {
+            background: var(--accent);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle.on::after {
+            transform: translateX(18px);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+            box-shadow: 0 4px 20px rgba(0, 232, 122, 0.25);
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(0, 232, 122, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-card {
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 28px;
+            display: none;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 0 40px rgba(0, 232, 122, 0.08);
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .time-display {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .time-main {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            line-height: 1;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .time-label {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        .breakdown {
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .breakdown-key {
+            color: var(--muted);
+        }
+
+        .breakdown-val {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .breakdown-val.accent {
+            color: var(--accent);
+        }
+
+        .breakdown-val.red {
+            color: var(--accent2);
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 0;
+        }
+
+        .nota {
+            font-size: 12px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            border-left: 3px solid var(--accent);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="label-tag">Logística</div>
+            <h1>CALC <span>ENTREGA</span></h1>
+            <p class="subtitle">Estimador de horario de llegada según zona y carga</p>
+        </header>
+
+        <div class="card">
+            <div class="field-group">
+                <div class="field">
+                    <label>Horario de Salida</label>
+                    <input type="time" id="horario" value="08:00">
+                </div>
+
+                <div class="field">
+                    <label>Zona</label>
+                    <select id="zona">
+                        <option value="0">Zona 0</option>
+                        <option value="1">Zona 1</option>
+                        <option value="2">Zona 2</option>
+                        <option value="3">Zona 3</option>
+                        <option value="4">Zona 4</option>
+                        <option value="5">Zona 5</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Tonelaje del Camión</label>
+                    <select id="tonelaje">
+                        <option value="7">7 Tn</option>
+                        <option value="12">12 Tn</option>
+                        <option value="18">18 Tn</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Cantidad de Remitos</label>
+                    <input type="number" id="remitos" min="1" value="1" placeholder="Ej: 3">
+                </div>
+
+                <div class="field">
+                    <label>Tipo de Carga</label>
+                    <div class="toggle-row" onclick="toggleCompleja()">
+                        <div>
+                            <div class="toggle-label">Carga Horaria Compleja</div>
+                            <div class="toggle-sub">Barrios privados, horas pico, viguetas, hierros, etc.</div>
+                        </div>
+                        <div class="toggle" id="toggleCompleja"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="calcular()">CALCULAR HORARIO</button>
+        </div>
+
+        <div class="result-card" id="resultado">
+            <div class="result-header">⚡ Estimación de entrega</div>
+            <div class="time-display">
+                <div class="time-main" id="res-hora">--:--</div>
+                <div class="time-label">hora estimada<br>de llegada</div>
+            </div>
+            <div class="breakdown">
+                <div class="breakdown-row">
+                    <span class="breakdown-key">Horario de salida</span>
+                    <span class="breakdown-val" id="res-salida">--:--</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="breakdown-key">Tiempo base (tabla)</span>
+                    <span class="breakdown-val" id="res-base">-- min</span>
+                </div>
+                <div class="breakdown-row">
+                    <span class="breakdown-key">Adicional por remitos</span>
+                    <span class="breakdown-val red" id="res-adicional">+ -- min</span>
+                </div>
+                <div class="divider"></div>
+                <div class="breakdown-row">
+                    <span class="breakdown-key">Tiempo total estimado</span>
+                    <span class="breakdown-val accent" id="res-total">-- min</span>
+                </div>
+            </div>
+            <div class="nota" id="res-nota"></div>
+        </div>
+    </div>
+
+    <script>
+        let esCompleja = false;
+
+        // Tabla CARGA HORARIA normal
+        const tablaBase = {
+            0: { 7: 30, 12: 45, 18: 60 },
+            1: { 7: 45, 12: 60, 18: 75 },
+            2: { 7: 60, 12: 75, 18: 90 },
+            3: { 7: 75, 12: 105, 18: 120 },
+            4: { 7: 90, 12: 120, 18: 135 },
+            5: { 7: 120, 12: 150, 18: 165 },
+        };
+
+        // Tabla CARGA HORARIA COMPLEJA
+        const tablaCompleja = {
+            0: { 7: 60, 12: 75, 18: 90 },
+            1: { 7: 75, 12: 90, 18: 105 },
+            2: { 7: 90, 12: 105, 18: 120 },
+            3: { 7: 105, 12: 135, 18: 150 },
+            4: { 7: 120, 12: 150, 18: 165 },
+            5: { 7: 150, 12: 180, 18: 195 },
+        };
+
+        function toggleCompleja() {
+            esCompleja = !esCompleja;
+            const el = document.getElementById('toggleCompleja');
+            el.classList.toggle('on', esCompleja);
+        }
+
+        function calcular() {
+            const horario = document.getElementById('horario').value;
+            const zona = parseInt(document.getElementById('zona').value);
+            const tonelaje = parseInt(document.getElementById('tonelaje').value);
+            const remitos = parseInt(document.getElementById('remitos').value) || 1;
+
+            if (!horario) { alert('Ingresá el horario de salida'); return; }
+
+            const tabla = esCompleja ? tablaCompleja : tablaBase;
+            const tiempoBase = tabla[zona][tonelaje];
+
+            // Adicional por remitos
+            const minsPorRemito = zona <= 2 ? 15 : 30;
+            // Solo se cobra adicional a partir del 2do remito
+            const remitosAdicionales = Math.max(0, remitos - 1);
+            const adicional = remitosAdicionales * minsPorRemito;
+
+            const totalMinutos = tiempoBase + adicional;
+
+            // Calcular hora de llegada
+            const [h, m] = horario.split(':').map(Number);
+            const totalMins = h * 60 + m + totalMinutos;
+            const hLlegada = Math.floor(totalMins / 60) % 24;
+            const mLlegada = totalMins % 60;
+            const horaFinal = `${String(hLlegada).padStart(2, '0')}:${String(mLlegada).padStart(2, '0')}`;
+
+            // Mostrar
+            document.getElementById('res-hora').textContent = horaFinal;
+            document.getElementById('res-salida').textContent = horario;
+            document.getElementById('res-base').textContent = `${tiempoBase} min`;
+            document.getElementById('res-adicional').textContent = remitosAdicionales > 0 ? `+ ${adicional} min (${remitosAdicionales} remito/s × ${minsPorRemito} min)` : '+ 0 min';
+            document.getElementById('res-total').textContent = `${totalMinutos} min`;
+
+            // Nota
+            let nota = `<strong>Zona ${zona}</strong> · ${esCompleja ? 'Carga Compleja' : 'Carga Normal'} · Camión ${tonelaje}Tn · ${remitos} remito/s`;
+            if (esCompleja) {
+                nota += '<br>Incluye: barrios privados, horas pico, viguetas, bloques EPS, hierros, mallas.';
+                if (zona <= 2 || zona === 0) nota += '<br>⚠️ Barrios privados: horario máximo hasta las 16 hs.';
+            }
+            document.getElementById('res-nota').innerHTML = nota;
+
+            const res = document.getElementById('resultado');
+            res.classList.remove('show');
+            void res.offsetWidth;
+            res.classList.add('show');
+        }
+    </script>
+</body>
+
+</html>
